@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn an argument into a verdict, a chart and a short post backed by the available evidence.">
+  <title>Settle It · Built with Grok</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="shell top"><a class="wordmark" href="./"><span class="symbol" aria-hidden="true">≈</span> Settle It</a><a href="https://davidadamshirley.github.io/portfolio/">Portfolio ↗</a></header>
+  <main class="shell">
+    <section class="hero">
+      <h1>Check a claim against the numbers.</h1>
+      <p>Turn an argument into a verdict, a chart and a short post backed by the available evidence.</p>
+    </section>
+    <div class="workspace">
+      <section class="card controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Check a claim</h2>
+        <form id="form">
+          <fieldset class="mode"><legend>Mode</legend>
+            <label><input type="radio" name="mode" value="sample" checked> Sample</label>
+            <label><input type="radio" name="mode" value="live"> Live</label>
+          </fieldset>
+          <div id="live-settings" hidden>
+            <label for="key">xAI API key</label>
+            <input id="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="privacy">
+            <p class="muted small" id="privacy">Your key goes only from your browser directly to api.x.ai.</p>
+            <label class="check"><input id="remember" type="checkbox"> Remember on this device</label>
+            <label for="model">Model</label>
+            <input id="model" value="grok-4.7" maxlength="100" spellcheck="false">
+            <label class="check"><input type="checkbox" id="no-search" aria-describedby="offline-description"> No web search</label>
+            <p class="muted small" id="offline-description">model knowledge (cutoff May 2026), not live</p>
+            <label class="check"><input type="checkbox" id="x-search"> Also search X</label>
+          </div>
+          <label for="query">Claim</label>
+          <textarea id="query" maxlength="4000" rows="3" placeholder="Paste or type a claim…" required></textarea>
+          <button class="primary" id="submit" type="submit">Check claim</button>
+        </form>
+        <div class="examples"><h3>Load an example</h3><div id="examples"></div></div>
+        <p id="status" role="status"></p>
+      </section>
+      <section class="card result" id="result" aria-labelledby="result-title" aria-busy="false">
+        <p id="banner" class="banner">Sample mode: example data, not live Grok output</p>
+        <h2 id="result-title"></h2>
+        <div id="summary"></div>
+        <h3 id="visual-title">Evidence chart</h3>
+        <div class="chart"><canvas id="chart" role="img" aria-labelledby="visual-title"></canvas></div><p id="visual-status" class="muted" role="status"></p>
+        <section id="details"></section>
+      </section>
+    </div>
+  </main>
+  <footer class="shell">
+    Built with Grok (xAI API) by David Adam Shirley · <a href="https://x.com/xdas83">@xdas83</a> · <a href="https://github.com/davidadamshirley/settle-it">MIT</a> · <a href="https://davidadamshirley.github.io/portfolio/">Portfolio</a>
+  </footer>
+</body>
+</html>
